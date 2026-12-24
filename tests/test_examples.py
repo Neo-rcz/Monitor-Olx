@@ -9,6 +9,7 @@ from config import carregar_config
 
 class TestExamples(unittest.TestCase):
     def test_public_examples(self):
+        """Os exemplos carregam com dados fictícios."""
         examples = Path(__file__).resolve().parents[1] / "examples"
         for name in ("hardware", "config"):
             path = examples / f"{name}.exemplo.yaml"

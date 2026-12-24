@@ -16,7 +16,7 @@ from scraper import Anuncio, miniatura, texto_comparavel, _retry_after
 from trafego import antes_da_requisicao, ao_bloqueio, Interrompido
 
 LOG = logging.getLogger(__name__)
-# O caminho HTTP contém credenciais nos dois provedores.
+# Em DEBUG, o urllib3 pode gravar o token do Telegram ou o webhook do Discord no log.
 logging.getLogger("urllib3.connectionpool").setLevel(logging.WARNING)
 
 
@@ -161,7 +161,7 @@ def _foto_discord(editar: str, imagem: str, texto: dict, timeout: float) -> None
                                 return
                     except requests.RequestException:
                         LOG.debug("Proxy de imagens do Discord indisponível.")
-    # Só consulta o CDN de origem se o Discord não conseguiu exibir a imagem.
+    # Se o Discord exibir a foto pelo link, poupamos uma requisição à OLX.
     try:
         aguardar = antes_da_requisicao.get()
         if aguardar:
@@ -241,7 +241,7 @@ def _remotos(
         if ids:
             conteudo = " ".join(f"<@&{i}>" for i in ids) + " " + conteudo
             mencoes["roles"] = ids
-        # O limite também precisa comportar caracteres fora do plano básico, como 🔥.
+        # O 🔥 do aviso de oferta ocupa duas unidades em UTF-16.
         conteudo = conteudo.encode("utf-16-le", errors="replace")[:4000].decode("utf-16-le", errors="ignore")
         resultados["Discord"] = _postar(
             "Discord", url, {"content": conteudo, "flags": 4, "allowed_mentions": mencoes}, timeout, config,
