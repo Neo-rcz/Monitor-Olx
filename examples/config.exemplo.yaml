@@ -1,0 +1,301 @@
+# Copie as seções desejadas para config.yaml. Valores vazios usam o ambiente.
+geral:
+  auditoria_filtros: false
+  espacamento_minimo_segundos: 15
+  pausa_bloqueio_segundos: 600
+notificacoes:
+  discord:
+    ativo: true
+    canais:
+      placas-geral: ""
+      serie-2000: ""
+      serie-3000: ""
+      serie-4000: ""
+      serie-5000: ""
+    cargos:
+      rtx-2060-super: ""
+      # oferta-rtx-2060-super: ""
+      rtx-2060: ""
+      # oferta-rtx-2060: ""
+      rtx-2070-super: ""
+      # oferta-rtx-2070-super: ""
+      rtx-2070: ""
+      # oferta-rtx-2070: ""
+      rtx-2080-ti: ""
+      # oferta-rtx-2080-ti: ""
+      rtx-2080: ""
+      # oferta-rtx-2080: ""
+      rtx-3050: ""
+      # oferta-rtx-3050: ""
+      rtx-3060-ti: ""
+      # oferta-rtx-3060-ti: ""
+      rtx-3060: ""
+      # oferta-rtx-3060: ""
+      rtx-3070-ti: ""
+      # oferta-rtx-3070-ti: ""
+      rtx-3070: ""
+      # oferta-rtx-3070: ""
+      rtx-3080: ""
+      # oferta-rtx-3080: ""
+      rtx-3090: ""
+      # oferta-rtx-3090: ""
+      rtx-4060-ti: ""
+      # oferta-rtx-4060-ti: ""
+      rtx-4060: ""
+      # oferta-rtx-4060: ""
+      rtx-4070-ti: ""
+      # oferta-rtx-4070-ti: ""
+      rtx-4070-super: ""
+      # oferta-rtx-4070-super: ""
+      rtx-4070: ""
+      # oferta-rtx-4070: ""
+      rtx-4080: ""
+      # oferta-rtx-4080: ""
+      rtx-4090: ""
+      # oferta-rtx-4090: ""
+      rtx-5050: ""
+      # oferta-rtx-5050: ""
+      rtx-5060-ti: ""
+      # oferta-rtx-5060-ti: ""
+      rtx-5060: ""
+      # oferta-rtx-5060: ""
+      rtx-5070-ti: ""
+      # oferta-rtx-5070-ti: ""
+      rtx-5070: ""
+      # oferta-rtx-5070: ""
+      rtx-5080: ""
+      # oferta-rtx-5080: ""
+      rtx-5090: ""
+      # oferta-rtx-5090: ""
+buscas:
+  - nome: Placas de Video
+    ativa: true
+    url_direta: "https://www.olx.com.br/informatica/placas-de-video?sf=1"
+    intervalo_segundos: 180
+    canal: placas-geral
+    prioridade: normal
+    tolerancia_erros: false
+    rota_multipla: false
+    ignorar_palavras: [notebook, "pc gamer", computador, "pc completo", "kit upgrade"]
+    grupos:
+      - nome: Serie 2000
+        canal: serie-2000
+        rotas:
+          - nome: RTX 2060 Super
+            termos: [["RTX 2060 Super", "2060 Super"]]
+            cargo: rtx-2060-super
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-2060-super
+          - nome: RTX 2060
+            termos: [["RTX 2060", "2060"]]
+            excluir: ["2060 Ti", "2060 Super"]
+            cargo: rtx-2060
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-2060
+          - nome: RTX 2070 Super
+            termos: [["RTX 2070 Super", "2070 Super"]]
+            cargo: rtx-2070-super
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-2070-super
+          - nome: RTX 2070
+            termos: [["RTX 2070", "2070"]]
+            excluir: ["2070 Ti", "2070 Super"]
+            cargo: rtx-2070
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-2070
+          - nome: RTX 2080 Ti
+            termos: [["RTX 2080 Ti", "2080 Ti"]]
+            cargo: rtx-2080-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-2080-ti
+          - nome: RTX 2080
+            termos: [["RTX 2080", "2080"]]
+            excluir: ["2080 Ti", "2080 Super"]
+            cargo: rtx-2080
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-2080
+      - nome: Serie 3000
+        canal: serie-3000
+        rotas:
+          - nome: RTX 3050
+            termos: [["RTX 3050", "3050"]]
+            excluir: ["3050 Ti", "3050 Super"]
+            cargo: rtx-3050
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3050
+          - nome: RTX 3060 Ti
+            termos: [["RTX 3060 Ti", "3060 Ti"]]
+            cargo: rtx-3060-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3060-ti
+          - nome: RTX 3060
+            termos: [["RTX 3060", "3060"]]
+            excluir: ["3060 Ti", "3060 Super"]
+            cargo: rtx-3060
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3060
+          - nome: RTX 3070 Ti
+            termos: [["RTX 3070 Ti", "3070 Ti"]]
+            cargo: rtx-3070-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3070-ti
+          - nome: RTX 3070
+            termos: [["RTX 3070", "3070"]]
+            excluir: ["3070 Ti", "3070 Super"]
+            cargo: rtx-3070
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3070
+          - nome: RTX 3080
+            termos: [["RTX 3080", "3080"]]
+            excluir: ["3080 Ti", "3080 Super"]
+            cargo: rtx-3080
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3080
+          - nome: RTX 3090
+            termos: [["RTX 3090", "3090"]]
+            excluir: ["3090 Ti", "3090 Super"]
+            cargo: rtx-3090
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-3090
+      - nome: Serie 4000
+        canal: serie-4000
+        rotas:
+          - nome: RTX 4060 Ti
+            termos: [["RTX 4060 Ti", "4060 Ti"]]
+            cargo: rtx-4060-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4060-ti
+          - nome: RTX 4060
+            termos: [["RTX 4060", "4060"]]
+            excluir: ["4060 Ti", "4060 Super"]
+            cargo: rtx-4060
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4060
+          - nome: RTX 4070 Ti
+            termos: [["RTX 4070 Ti", "4070 Ti"]]
+            cargo: rtx-4070-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4070-ti
+          - nome: RTX 4070 Super
+            termos: [["RTX 4070 Super", "4070 Super"]]
+            cargo: rtx-4070-super
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4070-super
+          - nome: RTX 4070
+            termos: [["RTX 4070", "4070"]]
+            excluir: ["4070 Ti", "4070 Super"]
+            cargo: rtx-4070
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4070
+          - nome: RTX 4080
+            termos: [["RTX 4080", "4080"]]
+            excluir: ["4080 Ti", "4080 Super"]
+            cargo: rtx-4080
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4080
+          - nome: RTX 4090
+            termos: [["RTX 4090", "4090"]]
+            excluir: ["4090 Ti", "4090 Super"]
+            cargo: rtx-4090
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-4090
+      - nome: Serie 5000
+        canal: serie-5000
+        rotas:
+          - nome: RTX 5050
+            termos: [["RTX 5050", "5050"]]
+            excluir: ["5050 Ti", "5050 Super"]
+            cargo: rtx-5050
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5050
+          - nome: RTX 5060 Ti
+            termos: [["RTX 5060 Ti", "5060 Ti"]]
+            cargo: rtx-5060-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5060-ti
+          - nome: RTX 5060
+            termos: [["RTX 5060", "5060"]]
+            excluir: ["5060 Ti", "5060 Super"]
+            cargo: rtx-5060
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5060
+          - nome: RTX 5070 Ti
+            termos: [["RTX 5070 Ti", "5070 Ti"]]
+            cargo: rtx-5070-ti
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5070-ti
+          - nome: RTX 5070
+            termos: [["RTX 5070", "5070"]]
+            excluir: ["5070 Ti", "5070 Super"]
+            cargo: rtx-5070
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5070
+          - nome: RTX 5080
+            termos: [["RTX 5080", "5080"]]
+            excluir: ["5080 Ti", "5080 Super"]
+            cargo: rtx-5080
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5080
+          - nome: RTX 5090
+            termos: [["RTX 5090", "5090"]]
+            excluir: ["5090 Ti", "5090 Super"]
+            cargo: rtx-5090
+            # oferta:
+            #   preco_max:  # preencher antes de descomentar
+            #   cargo: oferta-rtx-5090
+
+# Exemplo de outra busca. Declare os apelidos correspondentes em canais e cargos.
+#   - nome: Processadores
+#     url_direta: "https://www.olx.com.br/informatica/processadores?sf=1"
+#     canal: cpu-geral
+#     grupos:
+#       - canal: ryzen-1000
+#         rotas:
+#           - {nome: Ryzen 1600, termos: [Ryzen, "1600"], cargo: ryzen-1600}
+#       - canal: ryzen-2000
+#         rotas:
+#           - {nome: Ryzen 2600, termos: [Ryzen, "2600"], cargo: ryzen-2600}
+#       - canal: ryzen-3000
+#         rotas:
+#           - {nome: Ryzen 3600, termos: [Ryzen, "3600"], cargo: ryzen-3600}
+#       - canal: ryzen-4000
+#         rotas:
+#           - {nome: Ryzen 4600, termos: [Ryzen, "4600"], cargo: ryzen-4600}
+#       - canal: ryzen-5000
+#         rotas:
+#           - {nome: Ryzen 5600, termos: [Ryzen, "5600"], cargo: ryzen-5600}
+#       - canal: intel-core-10
+#         rotas:
+#           - {nome: Core i5-10400, termos: ["i5", "10400"], cargo: i5-10400}
+#       - canal: intel-core-11
+#         rotas:
+#           - {nome: Core i5-11400, termos: ["i5", "11400"], cargo: i5-11400}
+#       - canal: intel-core-12
+#         rotas:
+#           - {nome: Core i5-12400, termos: ["i5", "12400"], cargo: i5-12400}

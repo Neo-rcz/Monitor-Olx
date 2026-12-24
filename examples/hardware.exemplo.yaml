@@ -1,0 +1,1987 @@
+geral:
+  espacamento_minimo_segundos: 60
+  carga_inicial_silenciosa: true
+  timeout_segundos: 15
+  usar_playwright: true
+  nivel_log: INFO
+notificacoes:
+  console: true
+  discord:
+    ativo: true
+    canais:
+      placas-geral: ''
+      serie-2000: ''
+      serie-3000: ''
+      serie-4000: ''
+      serie-5000: ''
+      cpu-geral: ''
+      kits: ''
+      ryzen-3: ''
+      ryzen-5: ''
+      ryzen-7-9: ''
+      intel-6-7: ''
+      intel-8-9: ''
+      intel-10-11: ''
+      intel-12-14: ''
+      placa-geral: ''
+      placa-am4: ''
+      placa-1151-100-200: ''
+      placa-1151-300: ''
+      placa-1200: ''
+      placa-1700-ddr4: ''
+    cargos:
+      oferta-serie-2000: ''
+      oferta-serie-3000: ''
+      oferta-serie-4000: ''
+      oferta-serie-5000: ''
+      kits: ''
+      oferta-kits: ''
+buscas:
+- nome: Celulares
+  ativa: false
+  url_direta: https://www.olx.com.br/celulares?pe=600&sf=1&f=p&elcd=3&elcd=2&elcd=1&o=1
+  categoria_slug: celulares
+  palavras_chave:
+  - iphone 13
+  ignorar_palavras:
+  - somente para retirada de peças
+  preco_min: null
+  preco_max: null
+  intervalo_segundos: 180
+  destino: normal
+  ofertas: []
+- nome: Ryzen
+  ativa: false
+  url_direta: https://www.olx.com.br/brasil?pe=1000&q=ryzen&sf=1&opst=2&o=1
+  categoria_slug: informatica/notebooks
+  palavras_chave: []
+  ignorar_palavras:
+  - somente carcaça
+  preco_min: null
+  preco_max: null
+  intervalo_segundos: 180
+- nome: GPU
+  ativa: true
+  url_direta: https://www.olx.com.br/informatica/placas-de-video?ps=300&pe=1500&sf=1&opst=2
+  categoria_slug: informatica/placas-de-video
+  palavras_chave: []
+  ignorar_palavras: []
+  preco_min: 1
+  preco_max: 2000
+  intervalo_segundos: 300
+  canal: placas-geral
+  grupos:
+  - nome: Serie 2000
+    canal: serie-2000
+    oferta_padrao:
+      cargo: oferta-serie-2000
+    rotas:
+    - nome: RTX 2060 Super
+      termos:
+      - - RTX 2060 Super
+        - 2060 Super
+    - nome: RTX 2060
+      termos:
+      - - RTX 2060
+        - '2060'
+      excluir:
+      - 2060 Super
+    - nome: RTX 2070 Super
+      termos:
+      - - RTX 2070 Super
+        - 2070 Super
+    - nome: RTX 2070
+      termos:
+      - - RTX 2070
+        - '2070'
+      excluir:
+      - 2070 Super
+    - nome: RTX 2080 Super
+      termos:
+      - - RTX 2080 Super
+        - 2080 Super
+    - nome: RTX 2080 Ti
+      termos:
+      - - RTX 2080 Ti
+        - 2080 Ti
+    - nome: RTX 2080
+      termos:
+      - - RTX 2080
+        - '2080'
+      excluir:
+      - 2080 Ti
+      - 2080 Super
+  - nome: Serie 3000
+    canal: serie-3000
+    oferta_padrao:
+      cargo: oferta-serie-3000
+    rotas:
+    - nome: RTX 3050
+      termos:
+      - - RTX 3050
+        - '3050'
+    - nome: RTX 3060 Ti
+      termos:
+      - - RTX 3060 Ti
+        - 3060 Ti
+    - nome: RTX 3060
+      termos:
+      - - RTX 3060
+        - '3060'
+      excluir:
+      - 3060 Ti
+    - nome: RTX 3070 Ti
+      termos:
+      - - RTX 3070 Ti
+        - 3070 Ti
+    - nome: RTX 3070
+      termos:
+      - - RTX 3070
+        - '3070'
+      excluir:
+      - 3070 Ti
+    - nome: RTX 3080
+      termos:
+      - - RTX 3080
+        - '3080'
+      excluir:
+      - 3080 Ti
+    - nome: RTX 3090
+      termos:
+      - - RTX 3090
+        - '3090'
+      excluir:
+      - 3090 Ti
+  - nome: Serie 4000
+    canal: serie-4000
+    oferta_padrao:
+      cargo: oferta-serie-4000
+    rotas:
+    - nome: RTX 4060 Ti
+      termos:
+      - - RTX 4060 Ti
+        - 4060 Ti
+    - nome: RTX 4060
+      termos:
+      - - RTX 4060
+        - '4060'
+      excluir:
+      - 4060 Ti
+    - nome: RTX 4070 Ti
+      termos:
+      - - RTX 4070 Ti
+        - 4070 Ti
+    - nome: RTX 4070 Super
+      termos:
+      - - RTX 4070 Super
+        - 4070 Super
+    - nome: RTX 4070
+      termos:
+      - - RTX 4070
+        - '4070'
+      excluir:
+      - 4070 Ti
+      - 4070 Super
+    - nome: RTX 4080
+      termos:
+      - - RTX 4080
+        - '4080'
+      excluir:
+      - 4080 Super
+    - nome: RTX 4090
+      termos:
+      - - RTX 4090
+        - '4090'
+  - nome: Serie 5000
+    canal: serie-5000
+    oferta_padrao:
+      cargo: oferta-serie-5000
+    rotas:
+    - nome: RTX 5050
+      termos:
+      - - RTX 5050
+        - '5050'
+    - nome: RTX 5060 Ti
+      termos:
+      - - RTX 5060 Ti
+        - 5060 Ti
+    - nome: RTX 5060
+      termos:
+      - - RTX 5060
+        - '5060'
+      excluir:
+      - 5060 Ti
+    - nome: RTX 5070 Ti
+      termos:
+      - - RTX 5070 Ti
+        - 5070 Ti
+    - nome: RTX 5070
+      termos:
+      - - RTX 5070
+        - '5070'
+      excluir:
+      - 5070 Ti
+    - nome: RTX 5080
+      termos:
+      - - RTX 5080
+        - '5080'
+    - nome: RTX 5090
+      termos:
+      - - RTX 5090
+        - '5090'
+- nome: Processadores
+  ativa: true
+  url_direta: https://www.olx.com.br/informatica/processadores?sf=1&opst=2
+  intervalo_segundos: 900
+  prioridade: normal
+  rota_multipla: false
+  tolerancia_erros: false
+  ignorar_palavras:
+  - notebook
+  - pc gamer
+  - pc completo
+  canal: cpu-geral
+  grupos:
+  - nome: Kits
+    canal: kits
+    rotas:
+    - nome: Kit explícito
+      termos:
+      - - kit
+        - combo
+        - upgrade
+        - kit upgrade
+        - oportunidade para upgrade
+        - oportunidade de upgrade
+        - upgrade de pc
+      excluir:
+      - kit de ferramentas
+      - kit ferramentas
+      cargo: kits
+    - nome: Placa + CPU
+      termos:
+      - - placa mae
+        - placa-mae
+        - placamae
+        - mb
+      - - processador
+        - cpu
+        - ryzen
+        - i3
+        - i5
+        - i7
+        - i9
+      - - +
+        - mais
+        - com
+      excluir:
+      - kit de ferramentas
+      - kit ferramentas
+      cargo: kits
+  - nome: Ryzen 3
+    canal: ryzen-3
+    rotas:
+    - nome: '1200'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1200'
+    - nome: 1300X
+      termos:
+      - 1300X
+    - nome: 2200G
+      termos:
+      - 2200G
+    - nome: 2300X
+      termos:
+      - 2300X
+    - nome: '3100'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3100'
+    - nome: 3200G
+      termos:
+      - 3200G
+    - nome: 3300X
+      termos:
+      - 3300X
+    - nome: '4100'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '4100'
+    - nome: 4300G
+      termos:
+      - 4300G
+    - nome: 5300G
+      termos:
+      - 5300G
+  - nome: Ryzen 5
+    canal: ryzen-5
+    rotas:
+    - nome: 5600X3D
+      termos:
+      - 5600X3D
+    - nome: '1400'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1400'
+    - nome: 1500X
+      termos:
+      - 1500X
+    - nome: 1600X
+      termos:
+      - 1600X
+    - nome: '1600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1600'
+    - nome: 2400G
+      termos:
+      - 2400G
+    - nome: 2500X
+      termos:
+      - 2500X
+    - nome: 2600X
+      termos:
+      - 2600X
+    - nome: '2600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '2600'
+    - nome: 3400G
+      termos:
+      - 3400G
+    - nome: 3500X
+      termos:
+      - 3500X
+    - nome: '3500'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3500'
+    - nome: 3600XT
+      termos:
+      - 3600XT
+    - nome: 3600X
+      termos:
+      - 3600X
+    - nome: '3600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3600'
+    - nome: '4500'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '4500'
+    - nome: 4600G
+      termos:
+      - 4600G
+    - nome: 5500GT
+      termos:
+      - 5500GT
+    - nome: '5500'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5500'
+    - nome: 5600XT
+      termos:
+      - 5600XT
+    - nome: 5600X
+      termos:
+      - 5600X
+    - nome: 5600GT
+      termos:
+      - 5600GT
+    - nome: 5600G
+      termos:
+      - 5600G
+    - nome: 5600T
+      termos:
+      - 5600T
+    - nome: '5600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5600'
+  - nome: Ryzen 7 e 9
+    canal: ryzen-7-9
+    rotas:
+    - nome: 5700X3D
+      termos:
+      - 5700X3D
+    - nome: 5800X3D
+      termos:
+      - 5800X3D
+    - nome: 1700X
+      termos:
+      - 1700X
+    - nome: '1700'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1700'
+    - nome: 1800X
+      termos:
+      - 1800X
+    - nome: 2700X
+      termos:
+      - 2700X
+    - nome: '2700'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '2700'
+    - nome: 3700X
+      termos:
+      - 3700X
+    - nome: 3800XT
+      termos:
+      - 3800XT
+    - nome: 3800X
+      termos:
+      - 3800X
+    - nome: 4700G
+      termos:
+      - 4700G
+    - nome: 5700X
+      termos:
+      - 5700X
+    - nome: 5700G
+      termos:
+      - 5700G
+    - nome: '5700'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5700'
+    - nome: 5800XT
+      termos:
+      - 5800XT
+    - nome: 5800X
+      termos:
+      - 5800X
+    - nome: '5800'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5800'
+    - nome: 3900XT
+      termos:
+      - 3900XT
+    - nome: 3900X
+      termos:
+      - 3900X
+    - nome: '3900'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3900'
+    - nome: 3950X
+      termos:
+      - 3950X
+    - nome: 5900XT
+      termos:
+      - 5900XT
+    - nome: 5900X
+      termos:
+      - 5900X
+    - nome: '5900'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5900'
+    - nome: 5950X
+      termos:
+      - 5950X
+  - nome: Intel 6-7
+    canal: intel-6-7
+    rotas:
+    - nome: i3 6a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '6100'
+        - '6300'
+      excluir:
+      - ryzen
+    - nome: i3 7a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '7100'
+        - '7300'
+      excluir:
+      - ryzen
+    - nome: i5 6a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '6400'
+        - '6500'
+        - '6600'
+      excluir:
+      - ryzen
+    - nome: i5 7a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '7400'
+        - '7500'
+        - '7600'
+      excluir:
+      - ryzen
+    - nome: i7 6a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '6700'
+      excluir:
+      - ryzen
+    - nome: i7 7a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '7700'
+      excluir:
+      - ryzen
+  - nome: Intel 8-9
+    canal: intel-8-9
+    rotas:
+    - nome: i3 8a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '8100'
+        - '8300'
+      excluir:
+      - ryzen
+    - nome: i3 9a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '9100'
+        - '9300'
+        - '9350'
+      excluir:
+      - ryzen
+    - nome: i5 8a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '8400'
+        - '8500'
+        - '8600'
+      excluir:
+      - ryzen
+    - nome: i5 9a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '9400'
+        - '9500'
+        - '9600'
+      excluir:
+      - ryzen
+    - nome: i7 8a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '8700'
+      excluir:
+      - ryzen
+    - nome: i7 9a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '9700'
+      excluir:
+      - ryzen
+    - nome: i9 9a geracao
+      termos:
+      - - i9
+        - core i9
+      - - '9900'
+      excluir:
+      - ryzen
+  - nome: Intel 10-11
+    canal: intel-10-11
+    rotas:
+    - nome: i3 10a geracao
+      termos:
+      - - '10100'
+        - '10105'
+        - '10300'
+        - '10320'
+    - nome: i5 10a geracao
+      termos:
+      - - '10400'
+        - '10500'
+        - '10600'
+    - nome: i5 11a geracao
+      termos:
+      - - '11400'
+        - '11500'
+        - '11600'
+    - nome: i7 10a geracao
+      termos:
+      - - '10700'
+    - nome: i7 11a geracao
+      termos:
+      - - '11700'
+    - nome: i9 10a geracao
+      termos:
+      - - '10900'
+    - nome: i9 11a geracao
+      termos:
+      - - '11900'
+  - nome: Intel 12-14
+    canal: intel-12-14
+    rotas:
+    - nome: i3 12a geracao
+      termos:
+      - - '12100'
+        - '12300'
+    - nome: i3 13a geracao
+      termos:
+      - - '13100'
+    - nome: i3 14a geracao
+      termos:
+      - - '14100'
+    - nome: i5 12a geracao
+      termos:
+      - - '12400'
+        - '12500'
+        - '12600'
+    - nome: i5 13a geracao
+      termos:
+      - - '13400'
+        - '13500'
+        - '13600'
+    - nome: i5 14a geracao
+      termos:
+      - - '14400'
+        - '14500'
+        - '14600'
+    - nome: i7 12a geracao
+      termos:
+      - - '12700'
+    - nome: i7 13a geracao
+      termos:
+      - - '13700'
+    - nome: i7 14a geracao
+      termos:
+      - - '14700'
+    - nome: i9 12a geracao
+      termos:
+      - - '12900'
+    - nome: i9 13a geracao
+      termos:
+      - - '13900'
+    - nome: i9 14a geracao
+      termos:
+      - - '14900'
+- nome: Pecas de Hardware
+  ativa: true
+  url_direta: https://www.olx.com.br/informatica/pecas-de-hardware?opst=2&sf=1
+  intervalo_segundos: 900
+  prioridade: normal
+  rota_multipla: false
+  tolerancia_erros: false
+  ignorar_palavras:
+  - notebook
+  - pc gamer
+  - pc completo
+  canal: placa-geral
+  grupos:
+  - nome: Kits
+    canal: kits
+    rotas:
+    - nome: Kit explícito
+      termos:
+      - - kit
+        - combo
+        - upgrade
+        - kit upgrade
+        - oportunidade para upgrade
+        - oportunidade de upgrade
+        - upgrade de pc
+      excluir:
+      - kit de ferramentas
+      - kit ferramentas
+      cargo: kits
+    - nome: Placa + CPU
+      termos:
+      - - placa mae
+        - placa-mae
+        - placamae
+        - mb
+      - - processador
+        - cpu
+        - ryzen
+        - i3
+        - i5
+        - i7
+        - i9
+      - - +
+        - mais
+        - com
+      excluir:
+      - kit de ferramentas
+      - kit ferramentas
+      cargo: kits
+  - nome: AM4
+    canal: placa-am4
+    rotas:
+    - nome: A320
+      termos:
+      - a320
+    - nome: B350
+      termos:
+      - b350
+    - nome: B450
+      termos:
+      - b450
+    - nome: X470
+      termos:
+      - x470
+    - nome: A520
+      termos:
+      - a520
+    - nome: B550
+      termos:
+      - b550
+    - nome: X570
+      termos:
+      - x570
+  - nome: LGA1151 100/200
+    canal: placa-1151-100-200
+    rotas:
+    - nome: H110
+      termos:
+      - h110
+    - nome: B150
+      termos:
+      - b150
+    - nome: H170
+      termos:
+      - h170
+    - nome: Z170
+      termos:
+      - z170
+    - nome: B250
+      termos:
+      - b250
+    - nome: H270
+      termos:
+      - h270
+    - nome: Z270
+      termos:
+      - z270
+  - nome: LGA1151 300
+    canal: placa-1151-300
+    rotas:
+    - nome: H310
+      termos:
+      - h310
+    - nome: B360
+      termos:
+      - b360
+    - nome: B365
+      termos:
+      - b365
+    - nome: H370
+      termos:
+      - h370
+    - nome: Z370
+      termos:
+      - z370
+    - nome: Z390
+      termos:
+      - z390
+  - nome: LGA1200
+    canal: placa-1200
+    rotas:
+    - nome: H410
+      termos:
+      - h410
+    - nome: B460
+      termos:
+      - b460
+    - nome: H470
+      termos:
+      - h470
+    - nome: Z490
+      termos:
+      - z490
+    - nome: H510
+      termos:
+      - h510
+    - nome: B560
+      termos:
+      - b560
+    - nome: H570
+      termos:
+      - h570
+    - nome: Z590
+      termos:
+      - z590
+  - nome: LGA1700 DDR4
+    canal: placa-1700-ddr4
+    rotas:
+    - nome: H610
+      termos:
+      - h610
+      - ddr4
+    - nome: B660
+      termos:
+      - b660
+      - ddr4
+    - nome: H670
+      termos:
+      - h670
+      - ddr4
+    - nome: Z690
+      termos:
+      - z690
+      - ddr4
+    - nome: B760
+      termos:
+      - b760
+      - ddr4
+    - nome: Z790
+      termos:
+      - z790
+      - ddr4
+  - nome: Serie 2000
+    canal: serie-2000
+    oferta_padrao:
+      cargo: oferta-serie-2000
+    rotas:
+    - nome: RTX 2060 Super
+      termos:
+      - - RTX 2060 Super
+        - 2060 Super
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 2060
+      termos:
+      - - RTX 2060
+        - '2060'
+      excluir:
+      - 2060 Super
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 2070 Super
+      termos:
+      - - RTX 2070 Super
+        - 2070 Super
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 2070
+      termos:
+      - - RTX 2070
+        - '2070'
+      excluir:
+      - 2070 Super
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 2080 Super
+      termos:
+      - - RTX 2080 Super
+        - 2080 Super
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 2080 Ti
+      termos:
+      - - RTX 2080 Ti
+        - 2080 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 2080
+      termos:
+      - - RTX 2080
+        - '2080'
+      excluir:
+      - 2080 Ti
+      - 2080 Super
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Serie 3000
+    canal: serie-3000
+    oferta_padrao:
+      cargo: oferta-serie-3000
+    rotas:
+    - nome: RTX 3050
+      termos:
+      - - RTX 3050
+        - '3050'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 3060 Ti
+      termos:
+      - - RTX 3060 Ti
+        - 3060 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 3060
+      termos:
+      - - RTX 3060
+        - '3060'
+      excluir:
+      - 3060 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 3070 Ti
+      termos:
+      - - RTX 3070 Ti
+        - 3070 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 3070
+      termos:
+      - - RTX 3070
+        - '3070'
+      excluir:
+      - 3070 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 3080
+      termos:
+      - - RTX 3080
+        - '3080'
+      excluir:
+      - 3080 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 3090
+      termos:
+      - - RTX 3090
+        - '3090'
+      excluir:
+      - 3090 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Serie 4000
+    canal: serie-4000
+    oferta_padrao:
+      cargo: oferta-serie-4000
+    rotas:
+    - nome: RTX 4060 Ti
+      termos:
+      - - RTX 4060 Ti
+        - 4060 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 4060
+      termos:
+      - - RTX 4060
+        - '4060'
+      excluir:
+      - 4060 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 4070 Ti
+      termos:
+      - - RTX 4070 Ti
+        - 4070 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 4070 Super
+      termos:
+      - - RTX 4070 Super
+        - 4070 Super
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 4070
+      termos:
+      - - RTX 4070
+        - '4070'
+      excluir:
+      - 4070 Ti
+      - 4070 Super
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 4080
+      termos:
+      - - RTX 4080
+        - '4080'
+      excluir:
+      - 4080 Super
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 4090
+      termos:
+      - - RTX 4090
+        - '4090'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Serie 5000
+    canal: serie-5000
+    oferta_padrao:
+      cargo: oferta-serie-5000
+    rotas:
+    - nome: RTX 5050
+      termos:
+      - - RTX 5050
+        - '5050'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 5060 Ti
+      termos:
+      - - RTX 5060 Ti
+        - 5060 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 5060
+      termos:
+      - - RTX 5060
+        - '5060'
+      excluir:
+      - 5060 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 5070 Ti
+      termos:
+      - - RTX 5070 Ti
+        - 5070 Ti
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 5070
+      termos:
+      - - RTX 5070
+        - '5070'
+      excluir:
+      - 5070 Ti
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 5080
+      termos:
+      - - RTX 5080
+        - '5080'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: RTX 5090
+      termos:
+      - - RTX 5090
+        - '5090'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Ryzen 3
+    canal: ryzen-3
+    rotas:
+    - nome: '1200'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1200'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 1300X
+      termos:
+      - 1300X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 2200G
+      termos:
+      - 2200G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 2300X
+      termos:
+      - 2300X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '3100'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3100'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3200G
+      termos:
+      - 3200G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3300X
+      termos:
+      - 3300X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '4100'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '4100'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 4300G
+      termos:
+      - 4300G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5300G
+      termos:
+      - 5300G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Ryzen 5
+    canal: ryzen-5
+    rotas:
+    - nome: 5600X3D
+      termos:
+      - 5600X3D
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '1400'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1400'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 1500X
+      termos:
+      - 1500X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 1600X
+      termos:
+      - 1600X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '1600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 2400G
+      termos:
+      - 2400G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 2500X
+      termos:
+      - 2500X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 2600X
+      termos:
+      - 2600X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '2600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '2600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3400G
+      termos:
+      - 3400G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3500X
+      termos:
+      - 3500X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '3500'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3500'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3600XT
+      termos:
+      - 3600XT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3600X
+      termos:
+      - 3600X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '3600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '4500'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '4500'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 4600G
+      termos:
+      - 4600G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5500GT
+      termos:
+      - 5500GT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '5500'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5500'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5600XT
+      termos:
+      - 5600XT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5600X
+      termos:
+      - 5600X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5600GT
+      termos:
+      - 5600GT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5600G
+      termos:
+      - 5600G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5600T
+      termos:
+      - 5600T
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '5600'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Ryzen 7 e 9
+    canal: ryzen-7-9
+    rotas:
+    - nome: 5700X3D
+      termos:
+      - 5700X3D
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5800X3D
+      termos:
+      - 5800X3D
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 1700X
+      termos:
+      - 1700X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '1700'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '1700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 1800X
+      termos:
+      - 1800X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 2700X
+      termos:
+      - 2700X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '2700'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '2700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3700X
+      termos:
+      - 3700X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3800XT
+      termos:
+      - 3800XT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3800X
+      termos:
+      - 3800X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 4700G
+      termos:
+      - 4700G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5700X
+      termos:
+      - 5700X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5700G
+      termos:
+      - 5700G
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '5700'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5800XT
+      termos:
+      - 5800XT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5800X
+      termos:
+      - 5800X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '5800'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5800'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3900XT
+      termos:
+      - 3900XT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3900X
+      termos:
+      - 3900X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '3900'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '3900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 3950X
+      termos:
+      - 3950X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5900XT
+      termos:
+      - 5900XT
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5900X
+      termos:
+      - 5900X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: '5900'
+      termos:
+      - - ryzen
+        - r3
+        - r5
+        - r7
+        - r9
+      - '5900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: 5950X
+      termos:
+      - 5950X
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Intel 6-7
+    canal: intel-6-7
+    rotas:
+    - nome: i3 6a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '6100'
+        - '6300'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i3 7a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '7100'
+        - '7300'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 6a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '6400'
+        - '6500'
+        - '6600'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 7a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '7400'
+        - '7500'
+        - '7600'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 6a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '6700'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 7a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '7700'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Intel 8-9
+    canal: intel-8-9
+    rotas:
+    - nome: i3 8a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '8100'
+        - '8300'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i3 9a geracao
+      termos:
+      - - i3
+        - core i3
+      - - '9100'
+        - '9300'
+        - '9350'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 8a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '8400'
+        - '8500'
+        - '8600'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 9a geracao
+      termos:
+      - - i5
+        - core i5
+      - - '9400'
+        - '9500'
+        - '9600'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 8a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '8700'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 9a geracao
+      termos:
+      - - i7
+        - core i7
+      - - '9700'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i9 9a geracao
+      termos:
+      - - i9
+        - core i9
+      - - '9900'
+      excluir:
+      - ryzen
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Intel 10-11
+    canal: intel-10-11
+    rotas:
+    - nome: i3 10a geracao
+      termos:
+      - - '10100'
+        - '10105'
+        - '10300'
+        - '10320'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 10a geracao
+      termos:
+      - - '10400'
+        - '10500'
+        - '10600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 11a geracao
+      termos:
+      - - '11400'
+        - '11500'
+        - '11600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 10a geracao
+      termos:
+      - - '10700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 11a geracao
+      termos:
+      - - '11700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i9 10a geracao
+      termos:
+      - - '10900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i9 11a geracao
+      termos:
+      - - '11900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+  - nome: Intel 12-14
+    canal: intel-12-14
+    rotas:
+    - nome: i3 12a geracao
+      termos:
+      - - '12100'
+        - '12300'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i3 13a geracao
+      termos:
+      - - '13100'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i3 14a geracao
+      termos:
+      - - '14100'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 12a geracao
+      termos:
+      - - '12400'
+        - '12500'
+        - '12600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 13a geracao
+      termos:
+      - - '13400'
+        - '13500'
+        - '13600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i5 14a geracao
+      termos:
+      - - '14400'
+        - '14500'
+        - '14600'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 12a geracao
+      termos:
+      - - '12700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 13a geracao
+      termos:
+      - - '13700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i7 14a geracao
+      termos:
+      - - '14700'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i9 12a geracao
+      termos:
+      - - '12900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i9 13a geracao
+      termos:
+      - - '13900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
+    - nome: i9 14a geracao
+      termos:
+      - - '14900'
+      excluir:
+      - placa mae
+      - placa-mae
+      - placamae
