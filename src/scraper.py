@@ -124,7 +124,7 @@ def normalizar_link(link: str, base: str = "https://www.olx.com.br") -> str:
             return ""
     except ValueError:
         return ""
-    # A página do anúncio é identificada pelo caminho, sem query nem fragmento.
+    # O mesmo anúncio pode vir com parâmetros diferentes em cada busca.
     return urlunsplit(("https", host, partes.path.rstrip("/"), "", ""))
 
 
@@ -316,7 +316,7 @@ def _renderizar(url: str, timeout: float) -> Pagina:
                 falhas = []
                 if aguardar:
                     def controlar(route):
-                        # Na renderização controlada, cada recurso da OLX passa pelo mesmo limitador.
+                        # Abrir uma página no Chromium pode gerar várias requisições à OLX.
                         host = urlsplit(route.request.url).hostname or ""
                         if falhas or not (host == "olx.com.br" or host.endswith(".olx.com.br")):
                             route.abort()

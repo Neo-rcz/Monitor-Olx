@@ -35,7 +35,7 @@ DOM = f"""
 
 class TesteBasico(unittest.TestCase):
     def test_exclui_defeitos(self):
-        """Condição declarada ou título para peças impedem o alerta."""
+        """Peças com defeito ficam de fora."""
         from main import _filtrar
         anuncios = [
             Anuncio(LINK, "RTX 3060 para retirada de peças", 900),
@@ -45,13 +45,13 @@ class TesteBasico(unittest.TestCase):
         self.assertEqual(_filtrar(anuncios, BuscaConfig("GPU")), anuncios[2:])
 
     def test_miniatura(self) -> None:
-        """miniatura associada ao card, com ausência de foto aceita."""
+        """Anúncio com e sem foto."""
         foto = "https://img.olx.com.br/thumbs700x500/01/exemplo.webp"
         html = DOM.replace("<h2>", f'<img data-src="{foto}"><h2>')
         self.assertEqual(extrair_anuncios(html, URL).anuncios[0].imagem, foto)
         self.assertEqual(extrair_anuncios(DOM, URL).anuncios[0].imagem, "")
     def test_a_next_data(self) -> None:
-        """a) extração do JSON __NEXT_DATA__ aninhado."""
+        """Anúncios no JSON da página."""
         dados = {"props": {"pageProps": {"secao": [{"ads": [{
             "title": "iPhone 13", "url": LINK + "?utm_medium=feed#foto",
             "price": "R$ 1.300", "location": {"city": "São Paulo", "neighbourhood": "Centro"},
@@ -62,14 +62,14 @@ class TesteBasico(unittest.TestCase):
         self.assertEqual(resultado.anuncios, [Anuncio(LINK, "iPhone 13", 1300.0, "São Paulo, Centro")])
 
     def test_b_dom(self) -> None:
-        """b) extração dos cards no DOM."""
+        """Anúncios nos cards do HTML."""
         resultado = extrair_anuncios(DOM, URL)
         self.assertFalse(resultado.tem_next_data)
         self.assertTrue(resultado.cards_reconhecidos)
         self.assertEqual(resultado.anuncios, [Anuncio(LINK, "iPhone _13* com caixa", 1299.90, "São Paulo, Centro")])
 
     def test_c_sqlite(self) -> None:
-        """c) deduplicação, WAL, carga inicial e escrita concorrente."""
+        """Duas buscas, um alerta por link."""
         with TemporaryDirectory() as pasta:
             caminho = Path(pasta) / "teste.sqlite3"
             banco = Banco(caminho)
@@ -90,13 +90,13 @@ class TesteBasico(unittest.TestCase):
             self.assertEqual(banco.registrar("Celulares", [excluido], True), (False, []))
 
     def test_d_url_direta(self) -> None:
-        """d) prioridade e preservação da URL direta."""
+        """A URL direta vale como veio."""
         direta = URL + "?q=iPhone+13&opcao=exemplo"
         busca = BuscaConfig("Celulares", url_direta=direta, estado="rj", categoria_slug="ciclismo")
         self.assertEqual(montar_url_busca(busca), direta)
 
     def test_e_bloqueio(self) -> None:
-        """e) HTTP 403 gera bloqueio e habilita fallback após a pausa."""
+        """403 interrompe a coleta e informa a espera."""
         with (
             TemporaryDirectory() as pasta,
             patch("scraper.requisitar", return_value=Pagina(URL, 403, b"negado", "90")) as http,
@@ -112,7 +112,7 @@ class TesteBasico(unittest.TestCase):
             chromium.assert_called_once()
 
     def test_f_vazio(self) -> None:
-        """f) página vazia legítima grava HTML e dispensa Chromium."""
+        """Busca vazia dispensa o Chromium."""
         html = b"<main>Nenhum resultado encontrado</main>"
         with (
             TemporaryDirectory() as pasta,
@@ -127,7 +127,7 @@ class TesteBasico(unittest.TestCase):
             chromium.assert_not_called()
 
     def test_g_sem_estrutura(self) -> None:
-        """g) HTML sem estrutura solicita renderização."""
+        """HTML sem cards nem JSON aciona o Chromium."""
         html = b"<main>Aguarde</main>"
         with (
             TemporaryDirectory() as pasta,
@@ -169,23 +169,23 @@ def _resposta(status: int, corpo: str = "") -> requests.Response:
 
 class TesteNotificacoes(unittest.TestCase):
     def test_a_oferta_termos(self) -> None:
-        """oferta exige todos os termos normalizados e respeita o teto inclusivo."""
+        """A oferta exige os termos e o preço certo."""
         self.assertTrue(eh_oferta(OFERTA, BUSCA_COM_OFERTA))
         self.assertFalse(eh_oferta(NORMAL, BUSCA_COM_OFERTA))
         self.assertFalse(eh_oferta(Anuncio(LINK, "Ryzen 5 5600", 390), BUSCA_COM_OFERTA))
 
     def test_b_oferta_preco(self) -> None:
-        """uma regra só com preço vale para qualquer título."""
+        """Só o preço já pode definir uma oferta."""
         busca = BuscaConfig("Busca", ofertas=(RegraOferta(400),))
         self.assertTrue(eh_oferta(Anuncio(LINK, "Outro produto", 400), busca))
         self.assertFalse(eh_oferta(OFERTA, BuscaConfig("Busca sem regras")))
 
     def test_c_sem_preco(self) -> None:
-        """anúncio sem preço nunca é oferta."""
+        """Sem preço, sem oferta."""
         self.assertFalse(eh_oferta(Anuncio(LINK, OFERTA.titulo), BUSCA_COM_OFERTA))
 
     def test_d_discord_e_telegram(self) -> None:
-        """Discord restringe as menções e Telegram encaminha ofertas como texto puro."""
+        """Menções no Discord e texto no Telegram."""
         with patch("notifier.requests.post", return_value=_resposta(204)) as post:
             self.assertEqual(notificar(BUSCA_COM_OFERTA, OFERTA, REMOTOS, 3), {"Telegram": None, "Discord": None})
             notificar(BUSCA_COM_OFERTA, NORMAL, REMOTOS, 3)
@@ -209,7 +209,7 @@ class TesteNotificacoes(unittest.TestCase):
             self.assertFalse(chamada.kwargs["allow_redirects"])
 
     def test_e_truncamento(self) -> None:
-        """Discord limita o content a 2000, incluindo o prefixo."""
+        """A menção entra no limite de 2.000 caracteres."""
         config = NotificacoesConfig(False, False, False, TelegramConfig(False, "", ""), REMOTOS.discord)
         with patch("notifier.requests.post", return_value=_resposta(204)) as post:
             notificar(BUSCA_COM_OFERTA, Anuncio(LINK, "Ryzen 5 5500 " + "x" * 3000, 400), config, 1)
@@ -218,7 +218,7 @@ class TesteNotificacoes(unittest.TestCase):
         self.assertTrue(conteudo.startswith("<@&98765> 🔥 OFERTA"))
 
     def test_f_credenciais(self) -> None:
-        """Erros de ambos os canais ocultam webhook, token e variantes no retorno e no log."""
+        """Erros escondem o token e o webhook."""
         corpo = f"falha: {WEBHOOK} {quote(WEBHOOK_OFERTAS, safe='')} {TOKEN.split(':')[1]} {WEBHOOK_SILENCIOSO}"
         with (
             patch("notifier.requests.post", side_effect=[requests.ConnectionError(TOKEN), _resposta(400, corpo)]) as post,
@@ -233,7 +233,7 @@ class TesteNotificacoes(unittest.TestCase):
         self.assertIn("falha:", saida)
 
     def test_g_retry_apos_429(self) -> None:
-        """Cada remoto honra seu retry_after até 10s e repete a requisição uma vez."""
+        """Após 429, o envio tenta mais uma vez."""
         respostas = [
             _resposta(429, '{"parameters":{"retry_after":99}}'), _resposta(429, '{}'),
             _resposta(429, '{"retry_after":0.25}'), _resposta(204),
@@ -251,7 +251,7 @@ class TesteNotificacoes(unittest.TestCase):
         self.assertIsNone(resultados["Discord"])
 
     def test_h_validacao(self) -> None:
-        """A validação rejeita URL, cargo, regra e destino inválidos."""
+        """Configuração inválida dá erro."""
         casos = (
             ("notificacoes: {discord: {ativo: true, webhook_url: '%s'}}\n" % WEBHOOK.replace("https:", "http:"), "", "discord.webhook_url"),
             ("notificacoes: {discord: {ativo: true, webhook_url: '%s'}}\n" % webhook_ficticio(1, "teste", "discord.com.falso"), "", "discord.webhook_url"),
@@ -272,7 +272,7 @@ class TesteNotificacoes(unittest.TestCase):
                         carregar_config(caminho)
 
     def test_i_ambiente_e_padrao(self) -> None:
-        """Campos YAML vazios usam o ambiente e buscas antigas carregam os padrões."""
+        """Campos vazios usam o ambiente."""
         ambiente = {
             "OLX_TELEGRAM_TOKEN": TOKEN, "OLX_TELEGRAM_CHAT_ID": "101",
             "OLX_TELEGRAM_CHAT_ID_OFERTAS": "202", "OLX_TELEGRAM_CHAT_ID_SILENCIOSO": "303",
@@ -297,7 +297,7 @@ buscas:
         self.assertEqual(config.buscas[1], BuscaConfig("Busca nova", destino="silencioso", ofertas=(RegraOferta(99),)))
 
     def test_j_destino_silencioso(self) -> None:
-        """Normal silencioso usa o destino secundário; oferta mantém seus próprios canais."""
+        """A busca silenciosa ainda avisa das ofertas."""
         busca = BuscaConfig("Silenciosa", destino="silencioso", ofertas=(RegraOferta(400),))
         config = NotificacoesConfig(True, True, True, REMOTOS.telegram, REMOTOS.discord)
         with (
@@ -321,7 +321,7 @@ buscas:
         self.assertEqual(dc_oferta.args, (WEBHOOK_OFERTAS,))
 
     def test_k_sem_destinos_secundarios(self) -> None:
-        """Sem destinos opcionais, os remotos usam seus canais principais."""
+        """Sem canal extra, vale o principal."""
         config = NotificacoesConfig(
             False, False, False, TelegramConfig(True, TOKEN, "101"),
             DiscordConfig(True, WEBHOOK),
@@ -335,7 +335,7 @@ buscas:
             self.assertEqual(chamada.kwargs["json"]["chat_id"], "101")
 
     def test_l_falha_operacional(self) -> None:
-        """O alerta operacional vai ao desktop e aos remotos principais, sem menções."""
+        """Aviso de falha sem menção."""
         with (
             patch("notifier._desktop") as desktop,
             patch("notifier.requests.post", return_value=_resposta(204)) as post,
@@ -350,7 +350,7 @@ buscas:
         self.assertEqual(discord.kwargs["json"]["allowed_mentions"], {"parse": []})
 
     def test_m_fluxo_do_monitor(self) -> None:
-        """O monitor filtra antes da oferta, deduplica e alerta só na quinta falha."""
+        """A quinta falha seguida gera um aviso."""
         busca = BuscaConfig("Computadores", ignorar_palavras=("defeito",), ofertas=BUSCA_COM_OFERTA.ofertas)
         proibido = Anuncio(LINK.replace("1234567890", "1234567891"), "Ryzen 5 5500 com defeito", 350)
         self.assertTrue(eh_oferta(proibido, busca))
@@ -370,7 +370,7 @@ buscas:
         self.assertEqual([c.args[0] for c in post.call_args_list], [TELEGRAM, WEBHOOK_OFERTAS, TELEGRAM, WEBHOOK])
 
     def test_n_comando_testar_notificacao(self) -> None:
-        """A CLI testa normal e oferta e imprime o resultado de cada canal."""
+        """O comando mostra o resultado por canal."""
         config = Mock(notificacoes=REMOTOS, geral=Mock(timeout_segundos=5))
         with (
             patch("testar_notificacao.carregar_config", return_value=config),
@@ -412,7 +412,7 @@ class TesteRotas(unittest.TestCase):
                  c.kwargs["json"]["content"]) for c in post.call_args_list]
 
     def test_roteamento(self):
-        """canal compartilhado, herança, teto inclusivo, cargos e fallback."""
+        """3060 e 3060 Ti no mesmo canal, com cargos diferentes."""
         for titulo, preco, canal, cargos in (
             ("RTX3060", 401, WEBHOOK_OFERTAS, ["11"]), ("RTX3060", None, WEBHOOK_OFERTAS, ["11"]),
             ("RTX3060", 400, WEBHOOK_OFERTAS, ["33"]), ("RTX3060", 399, WEBHOOK_OFERTAS, ["33"]),
@@ -424,7 +424,7 @@ class TesteRotas(unittest.TestCase):
                 self.assertEqual([(u, r) for u, r, _ in avisos], [(canal, cargos)])
 
     def test_multiplas(self):
-        """a ordem do YAML decide a primeira rota e a opção múltipla permite ambas."""
+        """Uma ou várias rotas pro mesmo anúncio."""
         busca = self.dados["buscas"][0]
         busca["rotas"] = [{"nome": "Outra", "canal": "geral", "termos": ["3060"]}]
         self.assertEqual(len(self.envio("3060", 100)), 1)
@@ -434,7 +434,7 @@ class TesteRotas(unittest.TestCase):
         self.assertNotIn("OFERTA", mensagens[1][2])
 
     def test_termos(self):
-        """separadores, limites numéricos e tolerância restrita a inclusões longas."""
+        """5060-ti vale como 5060 Ti. 30600 não vale como 3060."""
         from rotas import casa
         for grafia in ("5060ti", "5060 Ti", "5060-ti", "RTX5060_ti"):
             self.assertTrue(casa(grafia, "5060 ti"))
@@ -449,7 +449,7 @@ class TesteRotas(unittest.TestCase):
         self.assertEqual(self.envio("3060 procesador", 900)[0][1], ["11"])
 
     def test_validacao_rotas(self):
-        """apelidos, oferta incompleta, grupo vazio e webhook inválido geram erros."""
+        """Rotas com dados inválidos dão erro."""
         from copy import deepcopy
         base = deepcopy(self.dados)
         for caso in ("canal", "cargo", "oferta", "grupo", "webhook"):
@@ -469,7 +469,7 @@ class TesteRotas(unittest.TestCase):
                 self.carregar()
 
     def test_exemplo_completo(self):
-        """os 27 modelos do exemplo resolvem pela ordem e preservam o nível normal."""
+        """Cada uma das 27 placas cai na própria rota."""
         import yaml
         from rotas import selecionar
         fonte = (Path(__file__).resolve().parents[1] / "examples" / "config.exemplo.yaml").read_text(encoding="utf-8")
@@ -490,7 +490,7 @@ class TesteRotas(unittest.TestCase):
         self.assertEqual(selecionar(b, "RTX 3080 Ti"), [])
 
     def test_limitador(self):
-        """relógio injetado verifica espaçamento, pausa, recuo, prioridade e parada."""
+        """Pausa, prioridade e parada da fila."""
         from trafego import Limitador, Interrompido
         agora = [0.]
         lim = Limitador(lambda: agora[0], lambda: 2)
@@ -514,7 +514,7 @@ class TesteRotas(unittest.TestCase):
         with self.assertRaises(Interrompido):
             lim.aguardar("baixa", evento)
         self.assertFalse(lim.fila)
-        # Uma busca alta entra durante a espera da baixa e recebe a próxima vaga.
+        # A prioridade só faz diferença se as duas buscas estiverem na fila.
         agora[0] = lim.ate
         alta = Mock()
         alta.is_set.return_value = False
@@ -533,7 +533,7 @@ class TesteRotas(unittest.TestCase):
         self.assertGreaterEqual(lim.ultima - ordem[0], 7)
 
     def test_foto_quebrada(self):
-        """falha da foto restaura texto na mesma mensagem e mantém as menções."""
+        """Se a foto falhar, o texto e as menções ficam."""
         from notifier import _foto_discord
         payload = {"content": "[TESTE]", "flags": 4, "allowed_mentions": {"parse": [], "roles": ["11"]}}
         with (patch("notifier.requests.patch", side_effect=[_resposta(400), _resposta(200)]) as editar,

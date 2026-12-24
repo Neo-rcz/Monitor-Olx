@@ -58,7 +58,7 @@ def _filtrar(anuncios: list[Anuncio], busca: BuscaConfig, auditoria: bool = Fals
     descartes = Counter()
     amostra = []
     for anuncio in anuncios:
-        # A OLX pode ampliar os resultados mesmo com a região no caminho da busca.
+        # A OLX também mostra anúncios de regiões vizinhas.
         if regiao and not urlsplit(anuncio.link).path.startswith(f"/{regiao}/"):
             motivo = "região"
         elif any(casa(anuncio.titulo, termo) for termo in ("com defeito", "retirada de peças")) or any(
@@ -131,6 +131,7 @@ def _worker(
                 recuo = busca.intervalo_segundos * 2 ** min(estado.falhas - 1, 6)
                 intervalo = max(intervalo, min(3600, recuo))
                 if isinstance(exc, Bloqueio):
+                    # Depois de um 403 ou 429, outra busca pode ser bloqueada logo em seguida.
                     pausar(exc.espera)
                     intervalo = max(intervalo, exc.espera)
                     estado.chromium_pendente = False
@@ -242,7 +243,6 @@ def _configurar_logs(nivel: str) -> None:
     for handler in handlers:
         handler.setFormatter(formato)
     logging.basicConfig(level=nivel, handlers=handlers)
-    # O caminho das requisições do Telegram contém o token do bot.
     logging.getLogger("urllib3").setLevel(logging.WARNING)
 
 

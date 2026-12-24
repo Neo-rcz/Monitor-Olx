@@ -57,6 +57,7 @@ class Banco:
                 link = normalizar_link(anuncio.link)
                 if not link:
                     continue
+                # Mudar o filtro amanhã não deve gerar alertas de anúncios vistos hoje.
                 primeira_observacao = conexao.execute(
                     "INSERT INTO observacoes VALUES (?, ?) ON CONFLICT(busca, link) DO NOTHING",
                     (chave_busca, link),
